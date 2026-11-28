@@ -211,16 +211,23 @@
 @keyframes vinyl-breathe-v12{from{transform:scale(.98);opacity:.65}to{transform:scale(1.045);opacity:1}}
 @media(prefers-reduced-motion:reduce){.vinyl-stage .vinyl-rotor,.vinyl-stage .vinyl-orbit,.vinyl-stage .vinyl-waves,.vinyl-stage .vinyl-dots{animation:none!important}}
 
-/* V15 — modo instalado: extender el marco por las zonas seguras de iOS */
-html.installed-app,html.installed-app body{height:100%;overflow:hidden;overscroll-behavior:none}
-html.installed-app #app{position:fixed;inset:0;margin:0 auto;width:100%;height:auto;min-height:0;padding-top:0;padding-bottom:0;overflow:hidden}
+/* V16 — marco compacto y rebote nativo de iOS */
+html.installed-app{background:#2b1b13;min-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:auto}
+html.installed-app body{background:#2b1b13;min-height:100dvh;height:auto;overflow-x:hidden;overflow-y:visible;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch}
+html.installed-app #app{position:relative;inset:auto;margin:0 auto;width:100%;height:100dvh;min-height:0;padding-top:0;padding-bottom:0;overflow:hidden;background:var(--bg)}
 html.installed-app #app:has(.set){max-width:480px}
-html.installed-app #app:has(.live-panel){height:auto;min-height:0}
-html.installed-app .top{min-height:calc(44px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);flex-shrink:0}
-html.installed-app .top:after{top:calc(-92px + env(safe-area-inset-top,0px) * .45)}
-html.installed-app .menufoot,html.installed-app .bottom{padding-bottom:calc(5px + env(safe-area-inset-bottom,0px));flex-shrink:0}
-html.installed-app .editor-footer{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-shrink:0}
-@media(max-height:720px){html.installed-app .top{min-height:calc(37px + env(safe-area-inset-top,0px))}}
+html.installed-app #app:has(.live-panel){height:100dvh;min-height:0}
+html.installed-app .top{min-height:calc(34px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);flex-shrink:0}
+html.installed-app .top a{min-height:32px}
+html.installed-app .top:after{top:calc(-105px + env(safe-area-inset-top,0px) * .30)}
+html.installed-app .menufoot,html.installed-app .bottom{margin-top:3px;padding-top:4px;padding-bottom:calc(4px + max(0px,env(safe-area-inset-bottom,0px) - var(--ios-reserved-bottom,0px)));flex-shrink:0}
+html.installed-app .menufoot{min-height:36px}
+html.installed-app .menufoot .lockbtn{min-height:29px;padding-top:5px;padding-bottom:5px}
+html.installed-app .bottom a{min-height:36px}
+html.installed-app .editor-footer{padding-bottom:calc(6px + max(0px,env(safe-area-inset-bottom,0px) - var(--ios-reserved-bottom,0px)));flex-shrink:0}
+html.installed-app .bottom:before,html.installed-app .menufoot:before{bottom:-100px}
+html.installed-app body:after{content:"";display:block;height:1px;background:#2b1b13;pointer-events:none}
+@media(max-height:510px){html.installed-app #app:not(:has(.live-panel)){height:auto;min-height:100dvh;overflow:visible}html.installed-app .bottom a{min-height:28px}}
 </style></head><body><main id="app"><header class="top"><a href="#band" aria-label="Conocer a la banda">BLUES LIMOUSINE</a><span>LIVE SESSIONS</span></header><section class="homehero"><h1 style="margin:0"><img class="band-logo" src="logo-original.jpg" alt="Blues Limousine"></h1><div class="subtitle">Setlist · 05.12.26</div></section><nav class="set" style="--song-count:8"><a class="song-link" href="#song-1"><span class="num">01</span><span class="name">Honest I Do</span><span class="key">A</span><span class="chev"></span></a><a class="song-link" href="#song-2"><span class="num">02</span><span class="name">Hitch Hike</span><span class="key">C</span><span class="chev"></span></a><a class="song-link" href="#song-3"><span class="num">03</span><span class="name">I Want to Be Loved</span><span class="key">G</span><span class="chev"></span></a><a class="song-link" href="#song-4"><span class="num">04</span><span class="name">Love in Vain</span><span class="key">B♭</span><span class="chev"></span></a><a class="song-link" href="#song-5"><span class="num">05</span><span class="name">Beast of Burden</span><span class="key">E</span><span class="chev"></span></a><a class="song-link" href="#song-6"><span class="num">06</span><span class="name">Time Is on My Side</span><span class="key">A</span><span class="chev"></span></a><a class="song-link" href="#song-7"><span class="num">07</span><span class="name">Walking the Dog</span><span class="key">C</span><span class="chev"></span></a><a class="song-link" href="#song-8"><span class="num">08</span><span class="name">Black Limousine</span><span class="key">G</span><span class="chev"></span></a></nav><footer class="menufoot"><span id="boot-msg">Cargando cancionero…</span></footer><noscript>Activá JavaScript para abrir las canciones.</noscript></main><script>(function(){
 "use strict";
 
@@ -370,7 +377,11 @@ async function cacheForOffline(button){
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}),{once:true})}
 
-if(window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches){document.documentElement.classList.add("installed-app")}
+if(window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches){
+ const root=document.documentElement;root.classList.add("installed-app");
+ const syncInstalledInsets=()=>{const v=window.visualViewport;if(v&&Math.abs(v.scale-1)>.01)return;const vh=v?.height||window.innerHeight;const missing=window.screen.height-vh;const portrait=window.matchMedia("(orientation: portrait)").matches;const ios=window.navigator.standalone===true;const alreadyReserved=ios&&portrait&&missing>=25&&missing<=85&&(v?.offsetTop||0)<2?Math.min(34,Math.round(missing)):0;root.style.setProperty("--ios-reserved-bottom",alreadyReserved+"px")};
+ syncInstalledInsets();window.addEventListener("resize",syncInstalledInsets,{passive:true});window.visualViewport?.addEventListener("resize",syncInstalledInsets,{passive:true});
+}
 window.addEventListener("hashchange",()=>{if(draft){if(JSON.stringify(draft)!==JSON.stringify(model)&&!confirm("¿Salir del editor sin guardar?")){history.replaceState(null,"",returnHash||location.pathname+location.search);return}draft=null}render()});
 window.addEventListener("beforeunload",e=>{if(draft&&JSON.stringify(draft)!==JSON.stringify(model)){e.preventDefault();e.returnValue=""}});
 render();

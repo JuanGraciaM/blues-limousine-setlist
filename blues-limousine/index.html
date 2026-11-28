@@ -210,6 +210,17 @@
 @keyframes vinyl-pulse-v12{from{transform:scale(.97) rotate(-4deg)}to{transform:scale(1.04) rotate(4deg)}}
 @keyframes vinyl-breathe-v12{from{transform:scale(.98);opacity:.65}to{transform:scale(1.045);opacity:1}}
 @media(prefers-reduced-motion:reduce){.vinyl-stage .vinyl-rotor,.vinyl-stage .vinyl-orbit,.vinyl-stage .vinyl-waves,.vinyl-stage .vinyl-dots{animation:none!important}}
+
+/* V15 — modo instalado: extender el marco por las zonas seguras de iOS */
+html.installed-app,html.installed-app body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.installed-app #app{position:fixed;inset:0;margin:0 auto;width:100%;height:auto;min-height:0;padding-top:0;padding-bottom:0;overflow:hidden}
+html.installed-app #app:has(.set){max-width:480px}
+html.installed-app #app:has(.live-panel){height:auto;min-height:0}
+html.installed-app .top{min-height:calc(44px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);flex-shrink:0}
+html.installed-app .top:after{top:calc(-92px + env(safe-area-inset-top,0px) * .45)}
+html.installed-app .menufoot,html.installed-app .bottom{padding-bottom:calc(5px + env(safe-area-inset-bottom,0px));flex-shrink:0}
+html.installed-app .editor-footer{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));flex-shrink:0}
+@media(max-height:720px){html.installed-app .top{min-height:calc(37px + env(safe-area-inset-top,0px))}}
 </style></head><body><main id="app"><header class="top"><a href="#band" aria-label="Conocer a la banda">BLUES LIMOUSINE</a><span>LIVE SESSIONS</span></header><section class="homehero"><h1 style="margin:0"><img class="band-logo" src="logo-original.jpg" alt="Blues Limousine"></h1><div class="subtitle">Setlist · 05.12.26</div></section><nav class="set" style="--song-count:8"><a class="song-link" href="#song-1"><span class="num">01</span><span class="name">Honest I Do</span><span class="key">A</span><span class="chev"></span></a><a class="song-link" href="#song-2"><span class="num">02</span><span class="name">Hitch Hike</span><span class="key">C</span><span class="chev"></span></a><a class="song-link" href="#song-3"><span class="num">03</span><span class="name">I Want to Be Loved</span><span class="key">G</span><span class="chev"></span></a><a class="song-link" href="#song-4"><span class="num">04</span><span class="name">Love in Vain</span><span class="key">B♭</span><span class="chev"></span></a><a class="song-link" href="#song-5"><span class="num">05</span><span class="name">Beast of Burden</span><span class="key">E</span><span class="chev"></span></a><a class="song-link" href="#song-6"><span class="num">06</span><span class="name">Time Is on My Side</span><span class="key">A</span><span class="chev"></span></a><a class="song-link" href="#song-7"><span class="num">07</span><span class="name">Walking the Dog</span><span class="key">C</span><span class="chev"></span></a><a class="song-link" href="#song-8"><span class="num">08</span><span class="name">Black Limousine</span><span class="key">G</span><span class="chev"></span></a></nav><footer class="menufoot"><span id="boot-msg">Cargando cancionero…</span></footer><noscript>Activá JavaScript para abrir las canciones.</noscript></main><script>(function(){
 "use strict";
 
@@ -359,6 +370,7 @@ async function cacheForOffline(button){
 }
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{}),{once:true})}
 
+if(window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches){document.documentElement.classList.add("installed-app")}
 window.addEventListener("hashchange",()=>{if(draft){if(JSON.stringify(draft)!==JSON.stringify(model)&&!confirm("¿Salir del editor sin guardar?")){history.replaceState(null,"",returnHash||location.pathname+location.search);return}draft=null}render()});
 window.addEventListener("beforeunload",e=>{if(draft&&JSON.stringify(draft)!==JSON.stringify(model)){e.preventDefault();e.returnValue=""}});
 render();

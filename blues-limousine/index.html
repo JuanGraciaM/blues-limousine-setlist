@@ -217,7 +217,7 @@ html.installed-app body{background:#2b1b13;min-height:100dvh;height:auto;overflo
 html.installed-app #app{position:relative;inset:auto;margin:0 auto;width:100%;height:100dvh;min-height:0;padding-top:0;padding-bottom:0;overflow:hidden;background:var(--bg)}
 html.installed-app #app:has(.set){max-width:480px}
 html.installed-app #app:has(.live-panel){height:100dvh;min-height:0}
-html.installed-app .top{min-height:calc(34px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);flex-shrink:0}
+html.installed-app .top{min-height:calc(46px + env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 5px);padding-bottom:6px;flex-shrink:0}
 html.installed-app .top a{min-height:32px}
 html.installed-app .top:after{top:calc(-105px + env(safe-area-inset-top,0px) * .30)}
 html.installed-app .menufoot,html.installed-app .bottom{margin-top:3px;padding-top:4px;padding-bottom:calc(4px + max(0px,env(safe-area-inset-bottom,0px) - var(--ios-reserved-bottom,0px)));flex-shrink:0}

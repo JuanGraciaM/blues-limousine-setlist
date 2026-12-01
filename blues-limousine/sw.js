@@ -1,4 +1,4 @@
-const APP="blues-limousine-app-v4",AUDIO="blues-limousine-audio-v1",FONTS="blues-limousine-fonts-v1";
+const APP="blues-limousine-app-v5",AUDIO="blues-limousine-audio-v1",FONTS="blues-limousine-fonts-v1";
 const root=new URL("./",self.location.href);
 const core=["index.html","logo-original.jpg","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"].map(p=>new URL(p,root).href);
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(APP);await Promise.all(core.map(async u=>{const r=await fetch(u,{cache:"reload"});if(!r.ok)throw Error(u);await c.put(u,r)}));await self.skipWaiting()})()));

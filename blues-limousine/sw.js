@@ -1,4 +1,4 @@
-const APP="blues-limousine-app-v2",AUDIO="blues-limousine-audio-v1",FONTS="blues-limousine-fonts-v1";
+const APP="blues-limousine-app-v3",AUDIO="blues-limousine-audio-v1",FONTS="blues-limousine-fonts-v1";
 const root=new URL("./",self.location.href);
 const core=["index.html","logo-original.jpg","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"].map(p=>new URL(p,root).href);
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(APP);await Promise.all(core.map(async u=>{const r=await fetch(u,{cache:"reload"});if(!r.ok)throw Error(u);await c.put(u,r)}));await self.skipWaiting()})()));
@@ -8,7 +8,7 @@ async function cacheFirst(req,cache){const c=await caches.open(cache),hit=await 
 self.addEventListener("fetch",e=>{const req=e.request;if(req.method!=="GET")return;const u=new URL(req.url);
 if(u.origin===root.origin&&u.pathname.startsWith(root.pathname)){
  if(req.mode==="navigate"){e.respondWith(networkFirst(req,APP,new URL("index.html",root).href));return}
- if(u.pathname.startsWith(root.pathname+"audio/")){e.respondWith(cacheFirst(req,AUDIO));return}
+ if(u.pathname.startsWith(root.pathname+"audio/")||u.pathname.startsWith(root.pathname+"videos/")){e.respondWith(cacheFirst(req,AUDIO));return}
  e.respondWith(networkFirst(req,APP));return
 }
 if(["fonts.googleapis.com","fonts.gstatic.com"].includes(u.hostname))e.respondWith(cacheFirst(req,FONTS));
